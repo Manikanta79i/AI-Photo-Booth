@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Photo Booth | Nano Banana Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="camera.css">
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>AI Photo Booth</h1>
+            <p>Powered by Google Nano Banana Pro</p>
+        </header>
+
+        <div class="upload-grid">
+            <!-- Card 1: Person -->
+            <div class="upload-card" id="card-person">
+                <div class="card-content">
+                    <div class="icon-placeholder">👤</div>
+                    <h3>Person</h3>
+                    <p>Upload or Capture</p>
+                    <div class="button-group">
+                        <button class="mini-btn" id="btn-upload-person">📂 Upload</button>
+                        <button class="mini-btn" id="btn-camera-person">📷 Camera</button>
+                    </div>
+                </div>
+                <!-- Hidden Native Input -->
+                <input type="file" id="person-input" accept="image/*" hidden>
+
+                <!-- Camera Elements (Hidden by default) -->
+                <div id="camera-container" class="hidden">
+                    <video id="camera-video" autoplay playsinline></video>
+                    <button id="btn-capture" class="capture-btn"></button>
+                    <button id="btn-close-camera" class="close-btn">×</button>
+                </div>
+                <canvas id="camera-canvas" hidden></canvas>
+
+                <!-- Preview -->
+                <div class="preview-area" id="preview-person"></div>
+            </div>
+
+            <!-- Card 2: Outfit -->
+            <div class="upload-card" id="card-outfit">
+                <div class="card-content">
+                    <div class="icon-placeholder">👚</div>
+                    <h3>Outfit</h3>
+                    <p>Upload clothing reference</p>
+                </div>
+                <input type="file" id="outfit-input" accept="image/*" hidden>
+                <div class="preview-area" id="preview-outfit"></div>
+            </div>
+
+            <!-- Card 3: Background -->
+            <div class="upload-card" id="card-background">
+                <div class="card-content">
+                    <div class="icon-placeholder">🌄</div>
+                    <h3>Background</h3>
+                    <p>Upload scene reference</p>
+                </div>
+                <input type="file" id="background-input" accept="image/*" hidden>
+                <div class="preview-area" id="preview-background"></div>
+            </div>
+        </div>
+
+        <div class="action-area">
+            <button id="generate-btn" disabled>Generate AI Photo</button>
+            <p id="status-msg" class="hidden">Model is generating… this may take 1–2 minutes</p>
+        </div>
+
+        <div id="result-area" class="hidden">
+            <h2>Generated Masterpiece</h2>
+            <div class="image-wrapper">
+                <div class="loader-overlay hidden" id="loader">
+                    <div class="spinner"></div>
+                </div>
+                <img id="result-img" src="" alt="Generated Result">
+            </div>
+            <a id="download-btn" href="#" download="generated-photo.png" class="secondary-btn">Download High-Res</a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
